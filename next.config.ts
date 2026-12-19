@@ -36,6 +36,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   images: {
     formats: ["image/avif", "image/webp"],
+    qualities: [75, 92],
     remotePatterns: [
       { protocol: "https", hostname: "nbg1.your-objectstorage.com", pathname: "/koodh-clara/**" },
       { protocol: "https", hostname: "images.unsplash.com" },

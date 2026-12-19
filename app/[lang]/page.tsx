@@ -89,7 +89,7 @@ export default async function Home({ params }: LangProps) {
   return (
     <>
       <section className="frame hero-home">
-        <Image src={photos.header} alt="" fill priority sizes="100vw" className="bg" />
+        <Image src={photos.header} alt="" fill priority sizes="100vw" quality={92} className="bg" />
         <div className="hero-pattern" aria-hidden="true" />
         <div className="hero-copy">
           <Dual

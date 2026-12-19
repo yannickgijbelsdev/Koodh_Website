@@ -83,9 +83,9 @@ button { cursor: pointer; }
 
 /* Home hero */
 .hero-home { min-height: calc(100svh - 24px); min-height: max(640px, calc(100svh - 24px)); display: grid; align-items: end; padding: 120px clamp(22px, 4vw, 56px) clamp(26px, 4vw, 52px); }
-.hero-home > .bg { filter: saturate(.8) brightness(.8); transform: scale(1.04); }
+.hero-home > .bg { filter: saturate(.9) brightness(.8); }
 .js .hero-home > .bg { animation: settle 2.4s var(--ease) backwards; }
-@keyframes settle { from { transform: scale(1.18); filter: saturate(.8) brightness(.4) blur(12px); } }
+@keyframes settle { from { opacity: 0; } }
 .hero-home::after { background: radial-gradient(70% 70% at 6% 100%, rgba(91, 124, 255, .78), rgba(62, 91, 184, .3) 45%, transparent 70%), linear-gradient(180deg, rgba(13, 20, 51, .55), rgba(13, 20, 51, .05) 35%, rgba(13, 20, 51, .6)); }
 /* Koodh pattern in the house style, glowing over the photo at the bottom left. */
 .hero-pattern { position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: url("/img/pattern/koodh-pattern.webp"), url("/img/pattern/koodh-pattern.webp"), url("/img/pattern/koodh-pattern.webp"); background-position: 0 100%; background-size: clamp(360px, 38vw, 560px); opacity: .85; -webkit-mask: radial-gradient(85% 95% at 0% 100%, #000 25%, transparent 80%); mask: radial-gradient(85% 95% at 0% 100%, #000 25%, transparent 80%); }
@@ -261,7 +261,7 @@ button { cursor: pointer; }
 
 /* ---------- Page heroes ---------- */
 .hero { display: grid; align-items: end; min-height: min(640px, 72svh); }
-.hero > .bg { filter: brightness(.5) saturate(.9); transform: scale(1.04); }
+.hero > .bg { filter: brightness(.55) saturate(.95); }
 .hero::after { background: radial-gradient(65% 80% at 0% 100%, rgba(91, 124, 255, .6), transparent 70%), linear-gradient(180deg, rgba(13, 20, 51, .45), transparent 40%); }
 .hero-plain { padding-block: 150px clamp(36px, 5vw, 64px); display: grid; justify-items: start; }
 .hero h1 { font-size: clamp(40px, 5.6vw, 84px); letter-spacing: -.025em; max-width: 15ch; }
