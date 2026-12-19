@@ -10,7 +10,7 @@ import { products, site } from "@/lib/site";
 import { ui } from "@/lib/ui";
 
 const tx = {
-  h: { en: "Clara is the software we make ourselves.", nl: "Clara is de software die we zelf maken." },
+  h: { en: "Clara is an all-in-one solution for managing your website.", nl: "Clara is een all-in-one oplossing voor het beheer van je website." },
   lead: { en: "Manage your website with it, run your radio or broadcast, and send newsletters and campaigns. There are several Claras, and you only take the ones you need.", nl: "Je beheert er je website mee, je stuurt er je radio of broadcast mee aan en je verstuurt er nieuwsbrieven en campagnes mee. Er zijn verschillende Clara’s, en je neemt alleen wat je nodig hebt." },
   all: { en: "Every Clara", nl: "Alle Clara’s" },
   pick: { en: "Pick your Clara", nl: "Kies je Clara" },

@@ -1,4 +1,4 @@
-import { createHash, createHmac } from "node:crypto";
+import { noxdockPost, noxdockReady } from "@/lib/noxdock";
 
 export const runtime = "nodejs";
 
@@ -42,22 +42,6 @@ export async function POST(req: Request) {
     once: text(b.once, 40), month: text(b.month, 40), year: text(b.year, 40), lines, page_url: text(b.page_url, 300),
   };
 
-  const { NOXDOCK_URL, NOXDOCK_SECRET } = process.env;
-  if (!NOXDOCK_URL || !NOXDOCK_SECRET) return reply(503); // the form then offers a normal e-mail
-  const body = JSON.stringify(payload);
-  const ts = Math.floor(Date.now() / 1000);
-  const sig = createHmac("sha256", NOXDOCK_SECRET).update(`${ts}\nPOST\n${PATH}\n${createHash("sha256").update(body).digest("hex")}`).digest("hex");
-  try {
-    const r = await fetch(NOXDOCK_URL.replace(/\/$/, "") + PATH, {
-      method: "POST", body, headers: { "Content-Type": "application/json", Authorization: `Noxdock website:${ts}:${sig}` }, signal: AbortSignal.timeout(15_000),
-    });
-    if (!r.ok) {
-      console.error("noxdock quote request failed", r.status);
-      return reply(502);
-    }
-    return reply(200);
-  } catch (e) {
-    console.error("noxdock quote request failed", e instanceof Error ? e.message : e);
-    return reply(502);
-  }
+  if (!noxdockReady()) return reply(503); // the form then offers a normal e-mail
+  return reply((await noxdockPost(PATH, payload)) ? 200 : 502);
 }

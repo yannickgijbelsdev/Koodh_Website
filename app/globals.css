@@ -83,9 +83,9 @@ button { cursor: pointer; }
 
 /* Home hero */
 .hero-home { min-height: calc(100svh - 24px); min-height: max(640px, calc(100svh - 24px)); display: grid; align-items: end; padding: 120px clamp(22px, 4vw, 56px) clamp(26px, 4vw, 52px); }
-.hero-home > .bg { filter: saturate(.8) brightness(.8); transform: scale(1.04); }
+.hero-home > .bg { filter: saturate(.9) brightness(.8); }
 .js .hero-home > .bg { animation: settle 2.4s var(--ease) backwards; }
-@keyframes settle { from { transform: scale(1.18); filter: saturate(.8) brightness(.4) blur(12px); } }
+@keyframes settle { from { opacity: 0; } }
 .hero-home::after { background: radial-gradient(70% 70% at 6% 100%, rgba(91, 124, 255, .78), rgba(62, 91, 184, .3) 45%, transparent 70%), linear-gradient(180deg, rgba(13, 20, 51, .55), rgba(13, 20, 51, .05) 35%, rgba(13, 20, 51, .6)); }
 /* Koodh pattern in the house style, glowing over the photo at the bottom left. */
 .hero-pattern { position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: url("/img/pattern/koodh-pattern.webp"), url("/img/pattern/koodh-pattern.webp"), url("/img/pattern/koodh-pattern.webp"); background-position: 0 100%; background-size: clamp(360px, 38vw, 560px); opacity: .85; -webkit-mask: radial-gradient(85% 95% at 0% 100%, #000 25%, transparent 80%); mask: radial-gradient(85% 95% at 0% 100%, #000 25%, transparent 80%); }
@@ -261,7 +261,7 @@ button { cursor: pointer; }
 
 /* ---------- Page heroes ---------- */
 .hero { display: grid; align-items: end; min-height: min(640px, 72svh); }
-.hero > .bg { filter: brightness(.5) saturate(.9); transform: scale(1.04); }
+.hero > .bg { filter: brightness(.55) saturate(.95); }
 .hero::after { background: radial-gradient(65% 80% at 0% 100%, rgba(91, 124, 255, .6), transparent 70%), linear-gradient(180deg, rgba(13, 20, 51, .45), transparent 40%); }
 .hero-plain { padding-block: 150px clamp(36px, 5vw, 64px); display: grid; justify-items: start; }
 .hero h1 { font-size: clamp(40px, 5.6vw, 84px); letter-spacing: -.025em; max-width: 15ch; }
@@ -772,3 +772,30 @@ html[lang="en"] .terms-list h2::before { content: "Article " counter(art); }
 .quote-form .btn { justify-self: start; margin-top: 4px; }
 .quote-err { font-size: 13px; color: #ffb4b4; } .quote-err a { color: #fff; text-decoration: underline; }
 .quote-done { font-size: 14.5px; line-height: 1.5; padding: 14px; border-radius: 14px; background: rgba(127, 224, 166, .14); color: #c9f5da; }
+.home-news .news { padding-block: 32px 0; } .home-news { padding-bottom: calc(var(--gap) * .6); }
+.news h3 { font: 600 22px/1.2 var(--serif); }
+.hero-home .mode-sw { background: rgba(255, 255, 255, .16); backdrop-filter: blur(10px); }
+.hero-home .mode-sw button { color: #fff; }
+.hero-home .mode-sw button[aria-checked="true"] { background: #fff; color: var(--ink); }
+.mode-hero .mode-sw button { padding: 11px 18px; font-size: 14.5px; }
+/* Small phones: logo, "| Business", language switch and Menu all fit on one row */
+@media (max-width: 480px) {
+  .hdr-in { gap: 6px; padding-inline: 14px 4px; }
+  .hdr-logo { gap: 6px; min-width: 0; }
+  .hdr-logo .logo { width: 72px; }
+  .hdr-biz { font-size: 15px; }
+  .hdr-biz::before { margin-right: 6px; }
+  .lang { font-size: 12px; }
+  .lang a { width: 32px; height: 30px; }
+  .hdr-menu { padding: 0 8px; font-size: 14px; }
+}
+@media (max-width: 360px) {
+  .hdr-logo .logo { width: 64px; }
+  .hdr-biz { font-size: 13.5px; }
+  .lang a { width: 28px; }
+}
+/* Scrollbar in the dark blue of the buttons */
+html { scrollbar-color: var(--ink) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--ink); border-radius: 999px; border: 2px solid var(--bg); }
