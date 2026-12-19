@@ -1,0 +1,25 @@
+# Koodh
+
+Koodh is Chiel van Gansewinkel and Yannick Gijbels. They build websites and their own software, Clara, for radio stations, live events and businesses in the Netherlands and Belgium. They also set up Microsoft 365, e-mail signatures (Xink) and Claude.
+
+English pages are at https://koodh.com/, Dutch pages at https://koodh.com/nl.
+
+## Clara
+
+- https://koodh.com/clara/radio: website, news, schedule and rundowns for radio stations
+- https://koodh.com/clara/frames: livestream graphics, lower thirds and a live ticker
+- https://koodh.com/clara/campaigns: newsletters and marketing mail
+
+## Services
+
+- https://koodh.com/services/websites
+- https://koodh.com/services/microsoft-365
+- https://koodh.com/services/email-signatures
+- https://koodh.com/services/claude
+
+## More
+
+- https://koodh.com/pricing
+- https://koodh.com/work
+- https://koodh.com/nieuws
+- info@koodh.com
