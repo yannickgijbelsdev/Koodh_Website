@@ -16,11 +16,16 @@ import Hosting from "@/components/Hosting";
 import Icon from "@/components/Icon";
 import Split from "@/components/Split";
 import { href } from "@/lib/i18n";
+import { getNews, isSafeImage } from "@/lib/clara";
 import { getLang, meta, type LangProps } from "@/lib/page";
 import { cases, products, services, site, startsAt } from "@/lib/site";
 import { ui } from "@/lib/ui";
 
+export const revalidate = 60;
+
 const tx = {
+  newsH: { en: "Latest news", nl: "Laatste nieuws" },
+  allNews: { en: "All news", nl: "Al het nieuws" },
   kickerB: { en: "Websites, web apps and our own software, for businesses.", nl: "Websites, web apps en eigen software, voor bedrijven." },
   kickerP: { en: "Websites, web apps and our own software, for private clients.", nl: "Websites, web apps en eigen software, voor particulieren." },
   hB: { en: "Just that little bit less work.", nl: "Net dat tikkeltje minder werken." },
@@ -78,6 +83,7 @@ export async function generateMetadata({ params }: LangProps): Promise<Metadata>
 
 export default async function Home({ params }: LangProps) {
   const lang = await getLang(params);
+  const news = await getNews();
   const pick = (slug: string) => products.find((x) => x.slug === slug)!;
   const [content, frames, campaigns] = [pick("content"), pick("frames"), pick("campaigns")];
   return (
@@ -191,6 +197,20 @@ export default async function Home({ params }: LangProps) {
         </ul>
         <div className="combos-end"><CalcButton lang={lang} label={tx.calcOwn[lang]} /><ModeSwitch lang={lang} /></div>
       </section>
+
+      {news.length > 0 && (
+        <section className="wrap home-news">
+          <div className="work-h"><Split text={tx.newsH[lang]} /><Link href={href(lang, "/nieuws")}>{tx.allNews[lang]}</Link></div>
+          <ul className="news">
+            {news.slice(0, 3).map((n) => (
+              <li key={n.id} data-in><Link href={href(lang, `/nieuws/${n.slug}`)}>
+                <span className="thumb">{isSafeImage(n.image_url) && <Image src={n.image_url} alt="" fill sizes="(max-width: 700px) 100vw, 400px" />}</span>
+                <h3 lang="en">{n.title}</h3>
+              </Link></li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="wrap contact-card" id="contact">
         <div><Split text={tx.tell[lang]} /><p className="aside"><a href={`mailto:${site.email}`}>{site.email}</a></p></div>

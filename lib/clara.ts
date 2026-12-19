@@ -31,17 +31,66 @@ const SAFE_KEY = /^[a-z0-9][a-z0-9-]{0,199}$/i;
 export const isSafeKey = (key: string) => SAFE_KEY.test(key);
 
 async function get<T>(path: string): Promise<T | null> {
+  const url = `${CLARA_BASE}/${path}`;
   try {
-    const res = await fetch(`${CLARA_BASE}/${path}`, {
+    const res = await fetch(url, {
       next: { revalidate: REVALIDATE, tags: ["clara"] },
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(6000),
       headers: { accept: "application/json" },
     });
-    if (!res.ok) return null;
-    return (await res.json()) as T;
-  } catch {
-    return null;
+    if (res.status === 404) return null;
+    if (res.ok) return (await res.json()) as T;
+    console.error("clara news", res.status, url);
+  } catch (e) {
+    console.error("clara news unreachable, trying via the host", url, e instanceof Error ? e.message : e);
   }
+  return viaHost<T>(url);
+}
+
+/**
+ * Hairpin NAT: on our own servers clr.koodh.com resolves to the host's public address, which a
+ * container cannot reach. Then we connect to the host itself (the container's default gateway,
+ * where Traefik listens on 443) and still ask for clr.koodh.com, with its own TLS name.
+ */
+async function viaHost<T>(url: string): Promise<T | null> {
+  const u = new URL(url);
+  if (u.protocol !== "https:" || /^[\d.]+$/.test(u.hostname)) return null;
+  const gw = await gateway();
+  if (!gw) return null;
+  const { request } = await import("node:https");
+  return new Promise((resolve) => {
+    const req = request({
+      host: u.hostname, port: Number(u.port) || 443, servername: u.hostname, path: u.pathname + u.search, method: "GET", timeout: 6000,
+      headers: { accept: "application/json", host: u.hostname },
+      lookup: (_h: string, _o: unknown, cb: (err: Error | null, address: string, family: number) => void) => cb(null, gw, 4),
+    }, (res) => {
+      let body = "";
+      res.setEncoding("utf8");
+      res.on("data", (c) => { if (body.length < 5_000_000) body += c; });
+      res.on("end", () => {
+        if (res.statusCode !== 200) { if (res.statusCode !== 404) console.error("clara news via host", res.statusCode, url); return resolve(null); }
+        try { resolve(JSON.parse(body) as T); } catch { resolve(null); }
+      });
+    });
+    req.on("timeout", () => req.destroy(new Error("timeout")));
+    req.on("error", (e) => { console.error("clara news via host failed", e.message); resolve(null); });
+    req.end();
+  });
+}
+
+/** The container's default gateway (the Docker host), read from /proc/net/route. */
+async function gateway(): Promise<string | null> {
+  try {
+    const { readFile } = await import("node:fs/promises");
+    for (const line of (await readFile("/proc/net/route", "utf8")).split("\n").slice(1)) {
+      const f = line.trim().split(/\s+/);
+      if (f[1] === "00000000" && f[2] && f[2] !== "00000000") {
+        const h = f[2];
+        return [6, 4, 2, 0].map((i) => parseInt(h.slice(i, i + 2), 16)).join(".");
+      }
+    }
+  } catch {}
+  return null;
 }
 
 export async function getNews(): Promise<ClaraItem[]> {
