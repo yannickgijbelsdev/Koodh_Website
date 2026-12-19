@@ -30,18 +30,23 @@ export type ClaraArticle = ClaraItem & { body?: string };
 const SAFE_KEY = /^[a-z0-9][a-z0-9-]{0,199}$/i;
 export const isSafeKey = (key: string) => SAFE_KEY.test(key);
 
+// When the direct route times out (hairpin NAT on our own servers), skip it for 10 minutes.
+let directDownUntil = 0;
+
 async function get<T>(path: string): Promise<T | null> {
   const url = `${CLARA_BASE}/${path}`;
+  if (Date.now() < directDownUntil) return viaHost<T>(url);
   try {
     const res = await fetch(url, {
       next: { revalidate: REVALIDATE, tags: ["clara"] },
-      signal: AbortSignal.timeout(6000),
+      signal: AbortSignal.timeout(3000),
       headers: { accept: "application/json" },
     });
     if (res.status === 404) return null;
     if (res.ok) return (await res.json()) as T;
     console.error("clara news", res.status, url);
   } catch (e) {
+    directDownUntil = Date.now() + 10 * 60_000;
     console.error("clara news unreachable, trying via the host", url, e instanceof Error ? e.message : e);
   }
   return viaHost<T>(url);
@@ -141,21 +146,3 @@ export function plainText(html: string, max = 160) {
   return t.length > max ? t.slice(0, max - 1).replace(/\s\S*$/, "") + "…" : t;
 }
 
-/** For /api/news-status: try each route to Clara once and report how far it gets. */
-export async function claraDiagnose() {
-  const url = `${CLARA_BASE}/${SITE}/${CATEGORY}`;
-  const out: Record<string, string> = {};
-  try {
-    const r = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(6000), headers: { accept: "application/json" } });
-    out.direct = `HTTP ${r.status} ${r.headers.get("content-type") ?? ""} ${r.headers.get("server") ?? ""}`.trim();
-  } catch (e) {
-    const c = e instanceof Error && (e as Error & { cause?: { code?: string; message?: string } }).cause;
-    out.direct = `error ${e instanceof Error ? e.message : String(e)}${c ? ` (${c.code ?? ""} ${c.message ?? ""})` : ""}`;
-  }
-  const u = new URL(url);
-  for (const ip of [...new Set([await gateway(), "172.17.0.1"].filter(Boolean) as string[])]) {
-    const r = await askHost<{ items?: unknown[] }>(u, ip);
-    out[`via ${ip}`] = r === undefined ? `failed: ${lastHostError}` : r === null ? "404" : `ok, ${r.items?.length ?? 0} items`;
-  }
-  return out;
-}
