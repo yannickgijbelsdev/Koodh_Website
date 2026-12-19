@@ -778,3 +778,19 @@ html[lang="en"] .terms-list h2::before { content: "Article " counter(art); }
 .hero-home .mode-sw button { color: #fff; }
 .hero-home .mode-sw button[aria-checked="true"] { background: #fff; color: var(--ink); }
 .mode-hero .mode-sw button { padding: 11px 18px; font-size: 14.5px; }
+/* Small phones: logo, "| Business", language switch and Menu all fit on one row */
+@media (max-width: 480px) {
+  .hdr-in { gap: 6px; padding-inline: 14px 4px; }
+  .hdr-logo { gap: 6px; min-width: 0; }
+  .hdr-logo .logo { width: 72px; }
+  .hdr-biz { font-size: 15px; }
+  .hdr-biz::before { margin-right: 6px; }
+  .lang { font-size: 12px; }
+  .lang a { width: 32px; height: 30px; }
+  .hdr-menu { padding: 0 8px; font-size: 14px; }
+}
+@media (max-width: 360px) {
+  .hdr-logo .logo { width: 64px; }
+  .hdr-biz { font-size: 13.5px; }
+  .lang a { width: 28px; }
+}
