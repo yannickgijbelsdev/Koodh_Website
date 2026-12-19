@@ -50,6 +50,11 @@ export default function OfferPage({ p, dir, lang }: { p: Page; dir: "clara" | "s
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", name: p.name[lang], description: p.seoText[lang], url: site.url + href(lang, `/${dir}/${p.slug}`), provider: { "@id": `${site.url}/#org` }, areaServed: ["Netherlands", "Belgium"] }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Koodh", item: site.url + href(lang, "/") },
+        { "@type": "ListItem", position: 2, name: dir === "clara" ? "Clara" : ui.services[lang], item: site.url + href(lang, `/${dir}`) },
+        { "@type": "ListItem", position: 3, name: p.name[lang], item: site.url + href(lang, `/${dir}/${p.slug}`) },
+      ] }} />
       <section className="hero">
         {p.demo === "station" ? <StationDemo lang={lang}>{intro}</StationDemo> : <><PageBg src={bg[p.slug]} /><div className="wrap hero-plain">{intro}<div className="hero-btns"><Link className="btn" href={contact}>{p.cta[lang]}</Link>{p.bizOnly ? <span className="biz-only">{calcHero}</span> : calcHero}</div></div></>}
       </section>

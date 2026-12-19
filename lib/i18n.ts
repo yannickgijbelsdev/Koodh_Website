@@ -4,7 +4,7 @@ export type Lang = (typeof langs)[number];
 export const isLang = (v: string): v is Lang => (langs as readonly string[]).includes(v);
 
 /** A text in both languages. TypeScript refuses a text that misses one. */
-export type T = { en: string; nl: string };
+export type T<V = string> = { en: V; nl: V };
 
 export const href = (lang: Lang, path = "/") => (lang === "nl" ? path : path === "/" ? "/en" : path.startsWith("/#") ? `/en${path.slice(1)}` : `/en${path}`);
 
