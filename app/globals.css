@@ -794,3 +794,8 @@ html[lang="en"] .terms-list h2::before { content: "Article " counter(art); }
   .hdr-biz { font-size: 13.5px; }
   .lang a { width: 28px; }
 }
+/* Scrollbar in the dark blue of the buttons */
+html { scrollbar-color: var(--ink) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--ink); border-radius: 999px; border: 2px solid var(--bg); }

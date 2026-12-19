@@ -302,8 +302,8 @@ export const services: Page[] = [
     priv: {
       title: { en: "Find out what your Microsoft 365 is missing.", nl: "Ontdek wat er aan je Microsoft 365 ontbreekt." },
       lead: {
-        en: "We check your account and write down what is fine, what can wait and what needs fixing now, with the time each repair takes.",
-        nl: "We controleren je account en schrijven op wat goed is, wat kan wachten en wat nu hersteld moet worden, met de tijd die elke reparatie vraagt.",
+        en: "We look through your Microsoft 365 and tell you in plain words what is in order and what needs attention. You decide what we fix.",
+        nl: "We lopen je Microsoft 365 na en vertellen je in gewone taal wat in orde is en wat aandacht nodig heeft. Jij beslist wat we oplossen.",
       },
       points: [
         { title: { en: "Sign-in", nl: "Aanmelden" }, text: { en: "Is two-step sign-in on, and is your account safe?", nl: "Staat aanmelden in twee stappen aan, en is je account veilig?" } },
