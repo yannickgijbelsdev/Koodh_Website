@@ -96,7 +96,7 @@ export default async function Home({ params }: LangProps) {
             biz={<><p className="kicker">{tx.kickerB[lang]}</p><Split as="h1" now text={tx.hB[lang]} /><p className="hero-lead">{tx.leadB[lang]}</p></>}
             priv={<><p className="kicker">{tx.kickerP[lang]}</p><Split as="h1" now text={tx.hP[lang]} /><p className="hero-lead">{tx.leadP[lang]}</p></>}
           />
-          <div className="hero-btns"><CalcButton lang={lang} className="btn btn-light" label={tx.offer[lang]} preset={{ has: "none", clara: false }} /><ModeSwitch lang={lang} className="mode-hero" /></div>
+          <div className="hero-btns"><CalcButton lang={lang} className="btn btn-light" label={tx.offer[lang]} preset={{ has: "none", clara: false, ask: true }} /><ModeSwitch lang={lang} className="mode-hero" /></div>
         </div>
       </section>
 

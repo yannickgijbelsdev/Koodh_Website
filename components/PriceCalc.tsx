@@ -35,7 +35,25 @@ const hostSub: Record<string, { en: string; nl: string }> = {
   x: { en: "Scales, Clara Content free", nl: "Schaalt mee, Clara Content gratis" },
 };
 
+type T2 = { en: string; nl: string };
+/** The first question for "What do you offer?": what are you looking for. Different for businesses and private people. */
+const needs: { id: string; t: T2; s: T2; biz?: boolean; priv?: boolean }[] = [
+  { id: "site", t: { en: "A website", nl: "Een website" }, s: { en: "New, or a fresh start for the one you have", nl: "Nieuw, of een frisse start voor je huidige site" } },
+  { id: "mail", t: { en: "Sending e-mail from your own address", nl: "Mails versturen vanaf je eigen adres" }, s: { en: "Microsoft 365 for you and your team", nl: "Microsoft 365 voor jou en je team" }, biz: true },
+  { id: "mail", t: { en: "Your own e-mail address", nl: "Een eigen e-mailadres" }, s: { en: "Microsoft 365, just for you", nl: "Microsoft 365, enkel voor jou" }, priv: true },
+  { id: "news", t: { en: "Campaigns and newsletters", nl: "Campagnes en nieuwsbrieven" }, s: { en: "Reach your customers with Clara Campaigns", nl: "Bereik je klanten met Clara Campaigns" }, biz: true },
+  { id: "news", t: { en: "Sending newsletters", nl: "Nieuwsbrieven versturen" }, s: { en: "For your club, hobby or blog, with Clara Campaigns", nl: "Voor je club, hobby of blog, met Clara Campaigns" }, priv: true },
+  { id: "sig", t: { en: "The same e-mail signature for everyone", nl: "Dezelfde mailhandtekening voor iedereen" }, s: { en: "Signatures for your team with Xink", nl: "Handtekeningen voor je team met Xink" }, biz: true },
+  { id: "radio", t: { en: "Radio or livestream", nl: "Radio of livestream" }, s: { en: "Schedule, rundowns and graphics with Clara", nl: "Programmering, draaiboeken en graphics met Clara" } },
+  { id: "ai", t: { en: "AI in your work", nl: "AI in je werk" }, s: { en: "Claude for your team, linked to Microsoft 365", nl: "Claude voor je team, gekoppeld aan Microsoft 365" }, biz: true },
+  { id: "ai", t: { en: "A smart helper", nl: "Een slimme hulp" }, s: { en: "Claude, for writing, searching and planning", nl: "Claude, om te schrijven, op te zoeken en te plannen" }, priv: true },
+];
+
 const tx = {
+  askH: { en: "What are you looking for?", nl: "Waar ben je naar op zoek?" },
+  askLead: { en: "Pick one or more. We fill in the rest, and you can still change everything.", nl: "Kies er een of meer. Wij vullen de rest in, en je kan daarna nog alles aanpassen." },
+  askGo: { en: "Show my price", nl: "Toon mijn prijs" },
+  askAll: { en: "Show me everything", nl: "Toon me alles" },
   h: { en: "Not sure where to start? Work out your price", nl: "Weet je niet waar te beginnen? Bereken je prijs" },
   lead: { en: "Pick what you want a price for, or start from one of our combinations. You see the total and your benefits straight away.", nl: "Kies waarvoor je een prijs wilt, of vertrek van een van onze combinaties. Je ziet meteen het totaal en je voordelen." },
   combosH: { en: "Start from a combination", nl: "Vertrek van een combinatie" },
@@ -172,6 +190,8 @@ export default function PriceCalc({ lang, preset }: { lang: Lang; preset?: Prese
   const [clara, setClara] = useState(preset?.clara ?? true);
   const [support, setSupport] = useState(false);
   const [dom, setDom] = useState<"own" | "buy">("buy");
+  const [asking, setAsking] = useState(!!preset?.ask);
+  const [picked, setPicked] = useState<string[]>([]);
   const domain = dom === "buy";
 
   const site = has !== "none";
@@ -180,6 +200,19 @@ export default function PriceCalc({ lang, preset }: { lang: Lang; preset?: Prese
     setHas(q.has ?? "new"); if (q.pkg) setPkg(q.pkg); if (q.host) setHost(q.host); setClara(q.clara ?? true);
     setM365(q.m365 ?? "none"); setM365Users(q.m365Users ?? 1); setClaude(q.claude ?? "none"); setClaudeSeats(q.claudeSeats ?? 1);
     setXink(q.xink ?? 0); setAdds(q.adds ?? []); setShowClara((q.adds ?? []).length > 0 || (q.has !== "none" && (q.clara ?? true))); setShop(false); setLangs(0); setPages(0); setFeats(0); setSupport(false);
+  };
+  // Turn the answers to "what are you looking for?" into a filled-in calculator
+  const answer = () => {
+    const biz = mode === "business";
+    const on = (id: string) => picked.includes(id);
+    setCombo("");
+    setHas(on("site") ? "new" : "none"); setPkg(biz ? "pro" : "one"); setHost(biz ? "go" : "lite"); setClara(on("site"));
+    setM365(on("mail") ? (biz ? "std" : "basic") : "none"); setM365Users(biz ? 3 : 1);
+    setClaude(on("ai") ? (biz ? "team" : "pro") : "none"); setClaudeSeats(biz ? 3 : 1);
+    setXink(biz && on("sig") ? 10 : 0);
+    const a = [...(on("news") ? ["campaigns"] : []), ...(on("radio") ? ["radio", "frames"] : [])];
+    setAdds(a); setShowClara(a.length > 0 || on("site"));
+    setAsking(false);
   };
   // A private customer buys for one person: no team plans, no team counts, no signatures for a team
   const priv = mode !== "business";
@@ -240,6 +273,27 @@ export default function PriceCalc({ lang, preset }: { lang: Lang; preset?: Prese
   const summary = summaryList.join(", ");
   const who = lang === "nl" ? (mode === "business" ? "Als bedrijf." : "Als particulier.") : mode === "business" ? "As a business." : "As a private person.";
   const msg = (lang === "nl" ? "Ik wil graag een offerte voor: " : "I’d like a quote for: ") + summary + ` (${tx.once[lang].toLowerCase()} ${r.fromOnce ? tx.from[lang] + " " : ""}${m(r.once)}, ${tx.month[lang].toLowerCase()} ${m(r.month)}). ${who}`;
+
+  if (asking) {
+    const list = needs.filter((n) => (mode === "business" ? !n.priv : !n.biz));
+    return (
+      <section className="calc calc-ask">
+        <div className="wrap">
+          <div className="calc-head"><h2>{tx.askH[lang]}</h2><div><p>{tx.askLead[lang]}</p><ModeSwitch lang={lang} /></div></div>
+          <div className="calc-combos ask-list">
+            {list.map((n) => {
+              const on = picked.includes(n.id);
+              return <button type="button" key={n.id + n.t.en} aria-pressed={on} className={on ? "on" : undefined} onClick={() => setPicked(on ? picked.filter((x) => x !== n.id) : [...picked, n.id])}><b>{on ? "✓ " : ""}{n.t[lang]}</b><small>{n.s[lang]}</small></button>;
+            })}
+          </div>
+          <div className="ask-end">
+            <button type="button" className="btn" disabled={picked.length === 0} onClick={answer}>{tx.askGo[lang]}</button>
+            <button type="button" className="ask-all" onClick={() => setAsking(false)}>{tx.askAll[lang]}</button>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="calc">
