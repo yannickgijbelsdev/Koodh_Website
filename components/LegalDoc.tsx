@@ -1,5 +1,6 @@
 import type { Lang, T } from "@/lib/i18n";
 import Split from "./Split";
+import PageBg from "./PageBg";
 
 export type Doc = { h: T; items: T[] }[];
 
@@ -8,7 +9,7 @@ export default function LegalDoc({ lang, title, updated, doc, intro }: { lang: L
   const changed = { en: "Last changed on", nl: "Laatst gewijzigd op" };
   return (
     <>
-      <section className="hero"><div className="wrap hero-plain"><Split as="h1" now text={title[lang]} /><p className="lead">{intro ? `${intro[lang]} ` : ""}{changed[lang]} {updated[lang]}.</p></div></section>
+      <section className="hero"><PageBg /><div className="wrap hero-plain"><Split as="h1" now text={title[lang]} /><p className="lead">{intro ? `${intro[lang]} ` : ""}{changed[lang]} {updated[lang]}.</p></div></section>
       <section className="wrap terms">
         <ol className="terms-list">
           {doc.map((a) => (

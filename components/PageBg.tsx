@@ -1,6 +1,6 @@
 import { photos } from "@/lib/photos";
 import Image from "next/image";
-/** Blurred photo behind a page title. */
-export default function PageBg({ src = photos.home }: { src?: string }) {
-  return <Image src={src} alt="" fill sizes="100vw" className="bg" priority />;
+/** The header photo behind every page title: one and the same photo on every page. */
+export default function PageBg(_: { src?: string }) {
+  return <Image src={photos.header} alt="" fill sizes="100vw" className="bg" priority />;
 }

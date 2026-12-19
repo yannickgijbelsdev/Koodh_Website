@@ -90,7 +90,7 @@ export const terms: { h: T; items: T[] }[] = [
       { en: `You report an outage or question by mail to ${site.email}. The response times on our website (within the hour for an outage, within 4 hours for a question) are targets during our working hours, unless your package includes weekend support. They are not a guarantee.`, nl: `Je meldt een storing of vraag per mail op ${site.email}. De reactietijden op onze website (binnen het uur bij een storing, binnen 4 uur bij een vraag) zijn streeftijden tijdens onze werkuren, tenzij je pakket weekendsupport bevat. Ze zijn geen garantie.` },
       { en: `Without a support contract you pay the hours we spend, at ${p.remoteHour} euro per hour. If we cannot fix the problem, you don’t pay for those hours.`, nl: `Zonder supportcontract betaal je de uren die we erin steken, aan ${p.remoteHour} euro per uur. Krijgen we het probleem niet opgelost, dan betaal je die uren niet.` },
       { en: "Problems caused by the customer, by third parties or by software Koodh does not manage, fall outside a support contract and are charged per hour.", nl: "Problemen die de klant, derden of software die Koodh niet beheert veroorzaken, vallen buiten een supportcontract en rekenen we per uur aan." },
-      { en: "The details are in our service level agreement (SLA) on koodh.com/sla, which is part of these terms.", nl: "De details staan in onze service level agreement (SLA) op koodh.com/nl/sla, die deel uitmaakt van deze voorwaarden." },
+      { en: "The details are in our service level agreement (SLA) on koodh.com/en/sla, which is part of these terms.", nl: "De details staan in onze service level agreement (SLA) op koodh.com/sla, die deel uitmaakt van deze voorwaarden." },
     ],
   },
   {
