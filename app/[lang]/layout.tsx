@@ -12,7 +12,7 @@ import { modeScript } from "@/components/Mode";
 import { href, isLang, langs } from "@/lib/i18n";
 import { products, services, site } from "@/lib/site";
 import { ui } from "@/lib/ui";
-import { keywords, seoTitles } from "@/lib/seo";
+import { keywords } from "@/lib/seo";
 
 type P = { params: Promise<{ lang: string }> };
 export const generateStaticParams = () => langs.map((lang) => ({ lang }));
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   if (!isLang(lang)) return {};
   return {
     metadataBase: new URL(site.url),
-    title: { default: `Koodh | ${seoTitles["/"][lang]}`, template: "Koodh | %s" },
+    title: { default: `Koodh | ${site.tagline[lang]}.`, template: "Koodh | %s" },
     keywords: keywords[lang],
     authors: site.founders.map((name) => ({ name })),
     creator: "Koodh",

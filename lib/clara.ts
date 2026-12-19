@@ -71,9 +71,9 @@ async function askHost<T>(u: URL, ip: string): Promise<T | null | undefined> {
   const { request } = await import("node:https");
   return new Promise((resolve) => {
     const req = request({
-      host: u.hostname, port: Number(u.port) || 443, servername: u.hostname, path: u.pathname + u.search, method: "GET", timeout: 4000,
+      // Connect to the host's address, but keep clara's own name for TLS (SNI, certificate check) and Host.
+      host: ip, port: Number(u.port) || 443, servername: u.hostname, path: u.pathname + u.search, method: "GET", timeout: 4000,
       headers: { accept: "application/json", host: u.hostname },
-      lookup: (_h: string, _o: unknown, cb: (err: Error | null, address: string, family: number) => void) => cb(null, ip, 4),
     }, (res) => {
       let body = "";
       res.setEncoding("utf8");
