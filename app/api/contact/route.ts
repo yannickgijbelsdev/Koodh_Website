@@ -1,4 +1,4 @@
-import { noxdockPost, noxdockReady } from "@/lib/noxdock";
+import { noxdockPost, noxdockReady, pageUrl } from "@/lib/noxdock";
 import nodemailer from "nodemailer";
 import { site } from "@/lib/site";
 
@@ -33,7 +33,7 @@ export async function POST(req: Request) {
 
   // First choice: a ticket in Noxdock (Koodh Support), answered from info@. Mail is the fallback.
   const lang = b.lang === "en" ? "en" : "nl";
-  if (noxdockReady() && (await noxdockPost("/api/integrations/contact-messages", { name, email, message, lang, page_url: text(b.page_url, 300) }))) return reply(200);
+  if (noxdockReady() && (await noxdockPost("/api/integrations/contact-messages", { name, email, message, lang, page_url: pageUrl(b.page_url) }))) return reply(200);
 
   const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, CONTACT_FROM, CONTACT_TO } = process.env;
   if (!SMTP_HOST || !CONTACT_FROM) return reply(noxdockReady() ? 502 : 503); // the form then offers a normal e-mail

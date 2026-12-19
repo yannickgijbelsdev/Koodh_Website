@@ -11,6 +11,17 @@ import { createHash, createHmac } from "node:crypto";
  */
 export const noxdockReady = () => Boolean(process.env.NOXDOCK_URL && process.env.NOXDOCK_SECRET);
 
+/** The visitor's page address, only when it is a plain http(s) URL (never javascript: or data: links in Noxdock). */
+export function pageUrl(v: unknown): string {
+  const s = typeof v === "string" ? v.trim().slice(0, 300) : "";
+  try {
+    const u = new URL(s);
+    return u.protocol === "https:" || u.protocol === "http:" ? s : "";
+  } catch {
+    return "";
+  }
+}
+
 export async function noxdockPost(path: string, payload: unknown): Promise<boolean> {
   const { NOXDOCK_URL, NOXDOCK_SECRET } = process.env;
   if (!NOXDOCK_URL || !NOXDOCK_SECRET) return false;
