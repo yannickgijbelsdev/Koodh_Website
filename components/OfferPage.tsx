@@ -22,8 +22,8 @@ const tx = {
   price: { en: "What it costs", nl: "Wat het kost" },
   gets: { en: "What you get", nl: "Wat je krijgt" },
   check: { en: "What we check", nl: "Wat we controleren" },
-  ask: { en: "What you can ask it", nl: "Wat je kunt vragen" },
-  how: { en: "How do we work?", nl: "Hoe werken we?" },
+  ask: { en: "You can ask a couple of things", nl: "Wat je kunt vragen" },
+  how: { en: "How do we work?", nl: "Zo verloopt het" },
 };
 
 const presets: Record<string, Preset> = {
