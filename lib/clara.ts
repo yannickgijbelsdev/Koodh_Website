@@ -55,25 +55,36 @@ async function get<T>(path: string): Promise<T | null> {
 async function viaHost<T>(url: string): Promise<T | null> {
   const u = new URL(url);
   if (u.protocol !== "https:" || /^[\d.]+$/.test(u.hostname)) return null;
-  const gw = await gateway();
-  if (!gw) return null;
+  // The default gateway of the container's own network first, then docker0, which VDC's
+  // backend containers already use (host-gateway).
+  const hosts = [...new Set([await gateway(), "172.17.0.1"].filter(Boolean) as string[])];
+  for (const ip of hosts) {
+    const r = await askHost<T>(u, ip);
+    if (r !== undefined) return r;
+  }
+  return null;
+}
+
+/** One attempt via the given host address. undefined = not reachable there, try the next one. */
+async function askHost<T>(u: URL, ip: string): Promise<T | null | undefined> {
   const { request } = await import("node:https");
   return new Promise((resolve) => {
     const req = request({
-      host: u.hostname, port: Number(u.port) || 443, servername: u.hostname, path: u.pathname + u.search, method: "GET", timeout: 6000,
+      host: u.hostname, port: Number(u.port) || 443, servername: u.hostname, path: u.pathname + u.search, method: "GET", timeout: 4000,
       headers: { accept: "application/json", host: u.hostname },
-      lookup: (_h: string, _o: unknown, cb: (err: Error | null, address: string, family: number) => void) => cb(null, gw, 4),
+      lookup: (_h: string, _o: unknown, cb: (err: Error | null, address: string, family: number) => void) => cb(null, ip, 4),
     }, (res) => {
       let body = "";
       res.setEncoding("utf8");
       res.on("data", (c) => { if (body.length < 5_000_000) body += c; });
       res.on("end", () => {
-        if (res.statusCode !== 200) { if (res.statusCode !== 404) console.error("clara news via host", res.statusCode, url); return resolve(null); }
-        try { resolve(JSON.parse(body) as T); } catch { resolve(null); }
+        if (res.statusCode === 404) return resolve(null);
+        if (res.statusCode !== 200) { console.error("clara news via", ip, res.statusCode, u.pathname); return resolve(undefined); }
+        try { resolve(JSON.parse(body) as T); } catch { resolve(undefined); }
       });
     });
     req.on("timeout", () => req.destroy(new Error("timeout")));
-    req.on("error", (e) => { console.error("clara news via host failed", e.message); resolve(null); });
+    req.on("error", (e) => { console.error("clara news via", ip, "failed", e.message); resolve(undefined); });
     req.end();
   });
 }

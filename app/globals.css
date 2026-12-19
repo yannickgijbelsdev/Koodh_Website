@@ -774,3 +774,7 @@ html[lang="en"] .terms-list h2::before { content: "Article " counter(art); }
 .quote-done { font-size: 14.5px; line-height: 1.5; padding: 14px; border-radius: 14px; background: rgba(127, 224, 166, .14); color: #c9f5da; }
 .home-news .news { padding-block: 32px 0; } .home-news { padding-bottom: calc(var(--gap) * .6); }
 .news h3 { font: 600 22px/1.2 var(--serif); }
+.hero-home .mode-sw { background: rgba(255, 255, 255, .16); backdrop-filter: blur(10px); }
+.hero-home .mode-sw button { color: #fff; }
+.hero-home .mode-sw button[aria-checked="true"] { background: #fff; color: var(--ink); }
+.mode-hero .mode-sw button { padding: 11px 18px; font-size: 14.5px; }
