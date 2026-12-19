@@ -66,6 +66,7 @@ async function viaHost<T>(url: string): Promise<T | null> {
 }
 
 /** One attempt via the given host address. undefined = not reachable there, try the next one. */
+let lastHostError = "";
 async function askHost<T>(u: URL, ip: string): Promise<T | null | undefined> {
   const { request } = await import("node:https");
   return new Promise((resolve) => {
@@ -79,12 +80,12 @@ async function askHost<T>(u: URL, ip: string): Promise<T | null | undefined> {
       res.on("data", (c) => { if (body.length < 5_000_000) body += c; });
       res.on("end", () => {
         if (res.statusCode === 404) return resolve(null);
-        if (res.statusCode !== 200) { console.error("clara news via", ip, res.statusCode, u.pathname); return resolve(undefined); }
+        if (res.statusCode !== 200) { lastHostError = `HTTP ${res.statusCode}`; console.error("clara news via", ip, res.statusCode, u.pathname); return resolve(undefined); }
         try { resolve(JSON.parse(body) as T); } catch { resolve(undefined); }
       });
     });
     req.on("timeout", () => req.destroy(new Error("timeout")));
-    req.on("error", (e) => { console.error("clara news via", ip, "failed", e.message); resolve(undefined); });
+    req.on("error", (e) => { lastHostError = e.message; console.error("clara news via", ip, "failed", e.message); resolve(undefined); });
     req.end();
   });
 }
@@ -138,4 +139,23 @@ export function plainText(html: string, max = 160) {
     .replace(/\s+/g, " ")
     .trim();
   return t.length > max ? t.slice(0, max - 1).replace(/\s\S*$/, "") + "…" : t;
+}
+
+/** For /api/news-status: try each route to Clara once and report how far it gets. */
+export async function claraDiagnose() {
+  const url = `${CLARA_BASE}/${SITE}/${CATEGORY}`;
+  const out: Record<string, string> = {};
+  try {
+    const r = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(6000), headers: { accept: "application/json" } });
+    out.direct = `HTTP ${r.status} ${r.headers.get("content-type") ?? ""} ${r.headers.get("server") ?? ""}`.trim();
+  } catch (e) {
+    const c = e instanceof Error && (e as Error & { cause?: { code?: string; message?: string } }).cause;
+    out.direct = `error ${e instanceof Error ? e.message : String(e)}${c ? ` (${c.code ?? ""} ${c.message ?? ""})` : ""}`;
+  }
+  const u = new URL(url);
+  for (const ip of [...new Set([await gateway(), "172.17.0.1"].filter(Boolean) as string[])]) {
+    const r = await askHost<{ items?: unknown[] }>(u, ip);
+    out[`via ${ip}`] = r === undefined ? `failed: ${lastHostError}` : r === null ? "404" : `ok, ${r.items?.length ?? 0} items`;
+  }
+  return out;
 }
