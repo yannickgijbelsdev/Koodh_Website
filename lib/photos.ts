@@ -5,7 +5,7 @@
 const u = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=2400&q=75`;
 
 export const photos = {
-  home: u("photo-1623479322729-28b25c16b011"), // developer at a dark desk with code on screen
+  home: u("photo-1776875479148-e51ea920282c"), // deep blue background with subtle curved lines (no people)
   radio: u("photo-1478737270239-2f02b77fc618"), // studio microphone
   live: u("photo-1594394489098-74ac04c0fc2e"), // camera filming in a studio
   desk: u("photo-1534972195531-d756b9bfa9f2"), // two screens with code at night
