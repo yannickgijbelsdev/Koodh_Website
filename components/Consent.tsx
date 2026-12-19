@@ -75,6 +75,8 @@ export function EmbedGate({ lang }: { lang: Lang }) {
   useEffect(() => {
     document.querySelectorAll<HTMLIFrameElement>(".art-body iframe[data-src]").forEach((f) => {
       const src = f.dataset.src!;
+      // Only https players from the allowed hosts are ever loaded
+      if (!/^https:\/\/(www\.youtube-nocookie\.com|www\.youtube\.com|player\.vimeo\.com)\//.test(src)) { f.remove(); return; }
       const note = f.previousElementSibling?.classList.contains("embed-note") ? f.previousElementSibling as HTMLElement : null;
       if (consent === "all") {
         if (f.getAttribute("src") !== src) f.setAttribute("src", src);

@@ -45,10 +45,12 @@ export function cleanArticleHtml(html: string): string {
       img: (tag, attribs) => ({ tagName: "img", attribs: { ...attribs, loading: "lazy" } }),
       // Videos only load after consent (see components/Consent.tsx): the address moves to data-src
       iframe: (tag, attribs) => {
-        const { src = "", ...rest } = attribs;
+        // A data-src written in the article itself is dropped: only a checked src becomes data-src
+        const { src = "", "data-src": _ignored, ...rest } = attribs;
         let host = "";
-        try { host = new URL(src).hostname; } catch {}
-        const ok = EMBED_HOSTS.includes(host);
+        let https = false;
+        try { const u = new URL(src); host = u.hostname; https = u.protocol === "https:"; } catch {}
+        const ok = https && EMBED_HOSTS.includes(host);
         const safe = ok ? src.replace("://www.youtube.com/", "://www.youtube-nocookie.com/") : "";
         return { tagName: "iframe", attribs: { ...rest, ...(safe ? { "data-src": safe } : {}), loading: "lazy" } };
       },
