@@ -4,6 +4,8 @@
 **Repository:** `yannickgijbelsdev/Koodh_Website` (publiek) – gescand op commit `49fc137260684e728ad7a5cebc0bb7bac18c2f7f`
 **Branch met fixes:** `security/pentest-2026-12-19-0147`
 
+**Update 20-12-2026 03:38 (volledige run):** `main` (nu commit `d21efd7421e35cf7387cacef5ce533aa9a9ba418`) is opnieuw in deze branch gemerged. Nieuw op `main` sinds vorige run: twee commits rond de prijscalculator (`components/PriceCalc.tsx`, `lib/combos.ts`, `app/[lang]/page.tsx`, `app/globals.css`). Nagekeken: enkel client-side state en vaste teksten, geen nieuwe invoer naar de server, geen `dangerouslySetInnerHTML`, geen secrets. **Geen nieuwe bevindingen.** `npm audit`: 0 kwetsbaarheden. `npm ci` + `next build`: OK na de merge.
+
 ## Samenvatting
 
 | Ernst | Aantal | Opgelost in deze branch |
