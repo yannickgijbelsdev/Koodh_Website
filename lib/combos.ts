@@ -2,6 +2,8 @@
 export type Preset = {
   has?: "new" | "have" | "none"; pkg?: string; host?: string; clara?: boolean;
   m365?: string; m365Users?: number; claude?: string; claudeSeats?: number; xink?: number; adds?: string[];
+  /** Start with one simple question: what are you looking for? */
+  ask?: boolean;
 };
 type T2 = { en: string; nl: string };
 export const combos: { id: string; name: T2; why: T2; preset: Preset; bizOnly?: boolean }[] = [
