@@ -26,8 +26,6 @@ export const revalidate = 60;
 const tx = {
   newsH: { en: "Latest news", nl: "Laatste nieuws" },
   allNews: { en: "All news", nl: "Al het nieuws" },
-  kickerB: { en: "Websites, web apps and our own software, for businesses.", nl: "Websites, web apps en eigen software, voor bedrijven." },
-  kickerP: { en: "Websites, web apps and our own software, for private clients.", nl: "Websites, web apps en eigen software, voor particulieren." },
   hB: { en: "Just that little bit less work.", nl: "Net dat tikkeltje minder werken." },
   leadB: { en: "We help your business move forward digitally.", nl: "We helpen je bedrijf digitaal verder." },
   hP: { en: "For you, personally.", nl: "Voor jou, persoonlijk." },
@@ -93,8 +91,8 @@ export default async function Home({ params }: LangProps) {
         <div className="hero-pattern" aria-hidden="true" />
         <div className="hero-copy">
           <Dual
-            biz={<><p className="kicker">{tx.kickerB[lang]}</p><Split as="h1" now text={tx.hB[lang]} /><p className="hero-lead">{tx.leadB[lang]}</p></>}
-            priv={<><p className="kicker">{tx.kickerP[lang]}</p><Split as="h1" now text={tx.hP[lang]} /><p className="hero-lead">{tx.leadP[lang]}</p></>}
+            biz={<><Split as="h1" now text={tx.hB[lang]} /><p className="hero-lead">{tx.leadB[lang]}</p></>}
+            priv={<><Split as="h1" now text={tx.hP[lang]} /><p className="hero-lead">{tx.leadP[lang]}</p></>}
           />
           <div className="hero-btns"><CalcButton lang={lang} className="btn btn-light" label={tx.offer[lang]} preset={{ has: "none", clara: false, ask: true }} /><ModeSwitch lang={lang} className="mode-hero" /></div>
         </div>
