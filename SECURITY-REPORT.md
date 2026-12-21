@@ -4,6 +4,8 @@
 **Repository:** `yannickgijbelsdev/Koodh_Website` (publiek) – gescand op commit `49fc137260684e728ad7a5cebc0bb7bac18c2f7f`
 **Branch met fixes:** `security/pentest-2026-12-19-0147`
 
+**Update 22-12-2026 00:38 (incrementele run):** `main` (nu commit `85ba7e527731c5437ad2b4c22af1f3065a105c6c`) is opnieuw in deze branch gemerged. Nieuw op `main`: twee commits van 21-12-2026 die de kicker-regel op de homepage weghalen (`app/[lang]/page.tsx`, `app/globals.css`). Enkel vaste teksten en CSS verwijderd, geen invoer, geen API-wijziging. **Geen nieuwe bevindingen.** `npm ci` + `npm audit --omit=dev` (0 kwetsbaarheden) + `next build`: OK na de merge.
+
 **Update 20-12-2026 03:38 (volledige run):** `main` (nu commit `d21efd7421e35cf7387cacef5ce533aa9a9ba418`) is opnieuw in deze branch gemerged. Nieuw op `main` sinds vorige run: twee commits rond de prijscalculator (`components/PriceCalc.tsx`, `lib/combos.ts`, `app/[lang]/page.tsx`, `app/globals.css`). Nagekeken: enkel client-side state en vaste teksten, geen nieuwe invoer naar de server, geen `dangerouslySetInnerHTML`, geen secrets. **Geen nieuwe bevindingen.** `npm audit`: 0 kwetsbaarheden. `npm ci` + `next build`: OK na de merge.
 
 ## Samenvatting
