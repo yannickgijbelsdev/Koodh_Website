@@ -56,7 +56,7 @@ export default function OfferPage({ p, dir, lang }: { p: Page; dir: "clara" | "s
         { "@type": "ListItem", position: 3, name: p.name[lang], item: site.url + href(lang, `/${dir}/${p.slug}`) },
       ] }} />
       <section className="hero">
-        {p.demo === "station" ? <StationDemo lang={lang}>{intro}</StationDemo> : <><PageBg src={bg[p.slug]} /><div className="wrap hero-plain">{intro}<div className="hero-btns"><Link className="btn" href={contact}>{p.cta[lang]}</Link>{p.bizOnly ? <span className="biz-only">{calcHero}</span> : calcHero}</div></div></>}
+        {p.demo === "station" ? <StationDemo lang={lang}>{intro}</StationDemo> : <><PageBg src={bg[p.slug]} /><div className="wrap hero-plain">{intro}<div className="hero-btns"><Link className="btn" href={contact}>{p.cta[lang]}</Link>{p.bizOnly ? <span className="biz-only">{calcHero}</span> : calcHero}{p.slug === "websites" && <Link className="btn btn-calc" href={href(lang, "/website-test")}>{lang === "nl" ? "Test je website" : "Test your website"}</Link>}</div></div></>}
       </section>
       {p.demo === "frames" && <FramesDemo lang={lang} />}
       {p.demo === "signature" && <SignatureDemo lang={lang} />}
