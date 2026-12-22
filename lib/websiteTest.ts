@@ -20,23 +20,23 @@ export type Result = {
   note: string | null;
 };
 export type Step = { id: string; label: string; about: string; state: "waiting" | "busy" | "done"; detail?: string };
-export type Event =
+export type Event<R = Result> =
   | { type: "plan"; steps: { id: string; label: string; about: string }[] }
   | { type: "step"; id: string; state: "busy" | "done"; detail?: string }
-  | ({ type: "file"; total: number } & FileRow)
+  | ({ type: "file"; done: number; total: number } & FileRow)
   | ({ type: "check" } & Check)
-  | ({ type: "result" } & Result)
+  | ({ type: "result" } & R)
   | { type: "error"; text: string };
 
-export type Test = { steps: Step[]; files: FileRow[]; total: number; checks: Check[]; result: Result | null; error: string };
-export const empty: Test = { steps: [], files: [], total: 0, checks: [], result: null, error: "" };
+export type Test<R = Result> = { steps: Step[]; files: FileRow[]; total: number; checks: Check[]; result: R | null; error: string };
+export const empty: Test<never> = { steps: [], files: [], total: 0, checks: [], result: null, error: "" };
 
 /** The state of the test after one more event. */
-export function add(t: Test, e: Event): Test {
+export function add<R>(t: Test<R>, e: Event<R>): Test<R> {
   switch (e.type) {
     case "plan": return { ...t, steps: e.steps.map((s) => ({ ...s, state: "waiting" })) };
     case "step": return { ...t, steps: t.steps.map((s) => (s.id === e.id ? { ...s, state: e.state, detail: e.detail ?? s.detail } : s)) };
-    case "file": return { ...t, files: [...t.files, e], total: e.total };
+    case "file": return { ...t, files: e.done === 1 ? [e] : [...t.files, e], total: e.total }; // downloaded a few times, each round starts at 1
     case "check": return { ...t, checks: [...t.checks, e] };
     case "result": return { ...t, result: e };
     case "error": return { ...t, error: e.text };
@@ -45,7 +45,7 @@ export function add(t: Test, e: Event): Test {
 }
 
 /** Hands over each event as soon as its line is complete. */
-export async function readEvents(body: ReadableStream<Uint8Array>, onEvent: (e: Event) => void) {
+export async function readEvents<R = Result>(body: ReadableStream<Uint8Array>, onEvent: (e: Event<R>) => void) {
   const reader = body.getReader();
   const decoder = new TextDecoder();
   let rest = "";
@@ -54,7 +54,7 @@ export async function readEvents(body: ReadableStream<Uint8Array>, onEvent: (e: 
     rest += done ? decoder.decode() : decoder.decode(value, { stream: true });
     const lines = rest.split("\n");
     rest = done ? "" : lines.pop()!;
-    for (const line of lines) if (line.trim()) onEvent(JSON.parse(line) as Event);
+    for (const line of lines) if (line.trim()) onEvent(JSON.parse(line) as Event<R>);
     if (done) return;
   }
 }

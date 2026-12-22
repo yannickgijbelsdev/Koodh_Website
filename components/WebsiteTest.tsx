@@ -39,15 +39,15 @@ const tx = {
 };
 const signs: Record<State, string> = { ok: "✓", warn: "!", bad: "✕", info: "i" };
 
-const Sign = ({ state, lang }: { state: State; lang: Lang }) => <span className={`wsign s-${state}`}><span aria-hidden="true">{signs[state]}</span><span className="sr">{tx.state[state][lang]}</span></span>;
+export const Sign = ({ state, lang }: { state: State; lang: Lang }) => <span className={`wsign s-${state}`}><span aria-hidden="true">{signs[state]}</span><span className="sr">{tx.state[state][lang]}</span></span>;
 /** Text with `code` in it. */
-const coded = (text: string): ReactNode[] => text.split("`").map((x, i) => (i % 2 ? <code key={i}>{x}</code> : x));
-const bare = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+export const coded = (text: string): ReactNode[] => text.split("`").map((x, i) => (i % 2 ? <code key={i}>{x}</code> : x));
+export const bare = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
-function Progress({ t, lang }: { t: Test; lang: Lang }) {
+export function Progress<R>({ t, lang, title = tx.now[lang] }: { t: Test<R>; lang: Lang; title?: string }) {
   return (
     <div className="wrap wlive" data-testid="site-progress">
-      <h2>{tx.now[lang]}</h2>
+      <h2>{title}</h2>
       <div>
         <ol className="wsteps">
           {t.steps.map((s, i) => (

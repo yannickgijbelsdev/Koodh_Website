@@ -21,6 +21,7 @@ English pages are at https://koodh.com/, Dutch pages at https://koodh.com/nl.
 
 - https://koodh.com/pricing
 - https://koodh.com/website-test: free website test with a score out of 100
+- https://koodh.com/security-scan: free security scan that finds leaks, open files and open ports
 - https://koodh.com/work
 - https://koodh.com/nieuws
 - info@koodh.com
