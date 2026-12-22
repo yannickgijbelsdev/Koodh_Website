@@ -865,3 +865,19 @@ html { scrollbar-color: var(--ink) transparent; }
 .whelp h2 { font-size: clamp(28px, 3vw, 42px); } .whelp p { margin-top: 10px; color: var(--soft); }
 @media (max-width: 860px) { .wlive, .wscore > .wrap { grid-template-columns: 1fr; } .wmetrics { grid-template-columns: 1fr 1fr; } .wmetrics > div { padding: 16px 18px; } }
 @media (max-width: 560px) { .wfix > li { grid-template-columns: 26px 1fr; padding: 20px; } .wfix > li > b { grid-column: 2; } .wsteps > li { padding: 16px 18px; } }
+/* Security scan: what the website test does not have */
+.wpills { display: flex; flex-wrap: wrap; gap: 8px; }
+.wpills button { min-height: 44px; border: 0; padding: 0 20px; border-radius: 99px; background: rgba(255, 255, 255, .16); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+.wpills button[aria-pressed="true"] { background: #fff; color: var(--ink); }
+.wtry .wpills { margin-bottom: 10px; }
+.wproof { display: grid; gap: 18px; justify-items: start; padding: clamp(22px, 3vw, 36px); border-radius: 22px; background: #fff; }
+.wproof .wpills button { background: var(--bg); color: var(--ink); } .wproof .wpills button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.wproof dl { display: grid; gap: 16px; width: 100%; } .wproof dt { font-size: 14px; color: var(--soft); }
+.wproof dd { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 6px; } .wproof dd code { padding: 8px 12px; border-radius: 10px; }
+.wproof dd button { min-height: 32px; border: 0; padding: 0; background: none; color: var(--blue); font-size: 14px; font-weight: 600; cursor: pointer; }
+.wlevels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.wlevels > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; padding: 20px 22px; border-radius: 20px; background: rgba(255, 255, 255, .08); }
+.wlevels dt { font-size: 14px; color: var(--sky); } .wlevels dd { font-size: clamp(44px, 5vw, 72px); font-weight: 600; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.wlevels .l-high dd { color: #ff8f92; } .wlevels .l-medium dd { color: #f2a93b; } .wlevels .l-low dd { color: #9db4ff; }
+.wgap { margin-top: 24px; }
+@media (max-width: 560px) { .wlevels { gap: 8px; } .wlevels > div { padding: 16px 14px; } }
