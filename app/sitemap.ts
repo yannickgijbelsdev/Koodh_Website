@@ -6,7 +6,7 @@ import { products, services, site } from "@/lib/site";
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const pages = ["/", "/clara", ...products.map((p) => `/clara/${p.slug}`), "/services", ...services.map((s) => `/services/${s.slug}`), "/pricing", "/website-test", "/datacenters", "/terms", "/sla", "/cookies", "/work", "/nieuws", "/contact"];
+  const pages = ["/", "/clara", ...products.map((p) => `/clara/${p.slug}`), "/services", ...services.map((s) => `/services/${s.slug}`), "/pricing", "/website-test", "/security-scan", "/datacenters", "/terms", "/sla", "/cookies", "/work", "/nieuws", "/contact"];
   const now = new Date();
   const abs = (l: "en" | "nl", p: string) => site.url + href(l, p);
   return [
