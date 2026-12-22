@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { href, type Lang } from "@/lib/i18n";
-import { add, empty, grade, readEvents, type Result, type State, type Test } from "@/lib/websiteTest";
+import { add, empty, grade, readEvents, testUrl, type Result, type State, type Test } from "@/lib/websiteTest";
 
 const tx = {
   label: { en: "Address of the website", nl: "Adres van de website" },
@@ -170,7 +170,7 @@ export default function WebsiteTest({ lang, photo, children }: { lang: Lang; pho
     setTest(empty);
     setBusy(true);
     try {
-      const r = await fetch("/api/website-test", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ url, lang }), signal: own.signal });
+      const r = await fetch(testUrl, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ url, lang }), signal: own.signal });
       if (r.status === 429) fail(tx.many[lang]);
       else if (!r.ok || !r.body) fail(tx.cut[lang]);
       else {
