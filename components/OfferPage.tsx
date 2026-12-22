@@ -12,6 +12,7 @@ import { PriceCards, PriceExtras } from "./Prices";
 import { Dual } from "./Dual";
 import Split from "./Split";
 import StationDemo from "./StationDemo";
+import Testers from "./Testers";
 import { href, type Lang } from "@/lib/i18n";
 import { site, type Page } from "@/lib/site";
 import { ui } from "@/lib/ui";
@@ -65,6 +66,8 @@ export default function OfferPage({ p, dir, lang }: { p: Page; dir: "clara" | "s
         {v?.points ? <Dual biz={pts(p.points)} priv={pts(v.points)} /> : pts(p.points)}
       </section>
       {p.steps && <section className="wrap split"><Split text={tx.how[lang]} />{v?.steps ? <Dual biz={stp(p.steps)} priv={stp(v.steps)} /> : stp(p.steps)}</section>}
+      {p.slug === "websites" && <Testers lang={lang} />}
+      {p.slug === "claude" && <Testers lang={lang} only="scan" />}
       <section className="cost">
         <div className="wrap">
           <div className="mode-bar"><Split text={tx.price[lang]} /><ModeSwitch lang={lang} /></div>

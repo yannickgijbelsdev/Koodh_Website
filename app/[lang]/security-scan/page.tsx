@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import { Dual } from "@/components/Dual";
+import From127, { From127Line } from "@/components/From127";
 import JsonLd from "@/components/JsonLd";
 import PageBg from "@/components/PageBg";
 import SecurityScan from "@/components/SecurityScan";
 import Split from "@/components/Split";
+import Testers from "@/components/Testers";
 import { href } from "@/lib/i18n";
 import { getLang, meta, type LangProps } from "@/lib/page";
 import { site } from "@/lib/site";
 
 const tx = {
   title: { en: "Scan your website for leaks", nl: "Scan je website op lekken" },
-  h: { en: "Is your website leaking?", nl: "Lekt je website?" },
+  h: { en: "How secure is your website?", nl: "Hoe veilig is je website?" },
   lead: {
     en: "Fill in your address. You see what is open that should be closed, and how to solve it.",
     nl: "Vul je adres in. Je ziet wat openstaat en dicht hoort te zijn, en hoe je het oplost.",
@@ -43,11 +45,14 @@ export default async function Page({ params }: LangProps) {
       <SecurityScan lang={lang} photo={<PageBg />}>
         <Split as="h1" now text={tx.h[lang]} />
         <p className="lead"><Dual biz={tx.leadBiz[lang]} priv={tx.lead[lang]} /></p>
+        <From127Line lang={lang} />
       </SecurityScan>
       <section className="wrap split">
         <Split text={tx.what[lang]} />
         <dl className="points">{points.map((p) => <div key={p.title.en} data-in><dt>{p.title[lang]}</dt><dd>{p.text[lang]}</dd></div>)}</dl>
       </section>
+      <From127 lang={lang} />
+      <Testers lang={lang} only="test" />
     </>
   );
 }

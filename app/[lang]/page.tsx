@@ -15,6 +15,7 @@ import AiView from "@/components/AiView";
 import Hosting from "@/components/Hosting";
 import Icon from "@/components/Icon";
 import Split from "@/components/Split";
+import Testers from "@/components/Testers";
 import { href } from "@/lib/i18n";
 import { getNews, isSafeImage } from "@/lib/clara";
 import { getLang, meta, type LangProps } from "@/lib/page";
@@ -125,6 +126,8 @@ export default async function Home({ params }: LangProps) {
         <div><Split text={tx.srvH[lang]} /><p className="lead">{tx.srvP[lang]}</p><Link className="btn" href={href(lang, "/datacenters")}>{tx.srvA[lang]}<span className="btn-ic"><Icon name="arrow" /></span></Link></div>
         <Hosting lang={lang} />
       </section>
+
+      <Testers lang={lang} />
 
       <header className="wrap topic" id="clara">
         <h2>{tx.tClara[lang]}</h2><p>{tx.tClaraP[lang]}</p><Link className="topic-a" href={href(lang, "/clara")}>{tx.tClaraA[lang]}<Icon name="arrow" /></Link>
