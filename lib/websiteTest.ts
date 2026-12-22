@@ -23,7 +23,7 @@ export type Step = { id: string; label: string; about: string; state: "waiting" 
 export type Event =
   | { type: "plan"; steps: { id: string; label: string; about: string }[] }
   | { type: "step"; id: string; state: "busy" | "done"; detail?: string }
-  | ({ type: "file"; total: number } & FileRow)
+  | ({ type: "file"; done: number; total: number } & FileRow)
   | ({ type: "check" } & Check)
   | ({ type: "result" } & Result)
   | { type: "error"; text: string };
@@ -36,7 +36,7 @@ export function add(t: Test, e: Event): Test {
   switch (e.type) {
     case "plan": return { ...t, steps: e.steps.map((s) => ({ ...s, state: "waiting" })) };
     case "step": return { ...t, steps: t.steps.map((s) => (s.id === e.id ? { ...s, state: e.state, detail: e.detail ?? s.detail } : s)) };
-    case "file": return { ...t, files: [...t.files, e], total: e.total };
+    case "file": return { ...t, files: e.done === 1 ? [e] : [...t.files, e], total: e.total }; // downloaded a few times, each round starts at 1
     case "check": return { ...t, checks: [...t.checks, e] };
     case "result": return { ...t, result: e };
     case "error": return { ...t, error: e.text };
