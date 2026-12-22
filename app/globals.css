@@ -806,3 +806,62 @@ html { scrollbar-color: var(--ink) transparent; }
 .ask-end .btn { padding-right: 22px; }
 .ask-end .btn:disabled { opacity: .4; cursor: not-allowed; }
 .ask-all { border: 0; background: none; font: inherit; font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+/* ---------- Website test ---------- */
+.wtry { max-width: 640px; width: 100%; }
+.wtry > div:not([role]) { display: flex; gap: 10px; }
+.wtry .btn { margin: 0; flex: none; min-height: 56px; border-radius: 16px; justify-self: auto; }
+.werr { padding: 14px 18px; border-radius: 16px; background: #fff; color: #b3261e; font-weight: 600; }
+@media (max-width: 600px) { .wtry > div:not([role]) { display: grid; } .wtry .btn { justify-content: center; } }
+.wbelow { scroll-margin-top: 12px; }
+.wbelow .g-ok { --g: #3cbf73; } .wbelow .g-warn { --g: #f2a93b; } .wbelow .g-bad { --g: #ef6a6e; }
+.wbar { height: 8px; border-radius: 99px; background: rgba(91, 124, 255, .16); overflow: hidden; }
+.wbar i { display: block; height: 100%; border-radius: 99px; background: var(--g, var(--blue)); transition: width .4s var(--ease); }
+.wsign { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; font-size: 13px; font-weight: 700; color: var(--ink); }
+.wsign.s-ok { background: #a9e6c1; } .wsign.s-warn { background: #ffd591; } .wsign.s-bad { background: #ffb9bb; } .wsign.s-info { background: var(--sky); }
+.wbelow code { padding: 2px 6px; border-radius: 6px; background: var(--bg); font-size: .9em; overflow-wrap: anywhere; }
+.wlive { display: grid; grid-template-columns: 1fr 1.8fr; gap: 28px clamp(32px, 6vw, 96px); padding-block: var(--gap) 0; align-items: start; }
+.wlive h2 { font-size: clamp(34px, 3.6vw, 52px); }
+.wsteps { display: grid; gap: 10px; }
+.wsteps > li { display: flex; gap: 16px; padding: 18px 22px; border-radius: 22px; background: #fff; transition: opacity .3s; }
+.wsteps > li > div { flex: 1; }
+.wsteps .is-waiting { opacity: .7; }
+.wsteps .is-busy { box-shadow: 0 0 0 2px var(--glow); }
+.wsteps h3 small { margin-left: 10px; font-size: 14px; font-weight: 400; color: var(--soft); overflow-wrap: anywhere; }
+.wsteps p { font-size: 14px; color: var(--soft); }
+.wnum { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--bg); font-size: 14px; font-weight: 600; }
+.is-busy .wnum { background: var(--blue); color: #fff; } .is-done .wnum { background: #a9e6c1; }
+.wsteps .wbar { margin: 12px 0 8px; }
+.wnow li { display: flex; justify-content: space-between; gap: 14px; font-size: 13px; color: var(--soft); }
+.wnow span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .wnow b { flex: none; font-weight: 500; font-variant-numeric: tabular-nums; }
+.wcount { margin: 22px 0 10px; font-size: 14px; color: var(--soft); }
+.wchips { display: flex; flex-wrap: wrap; gap: 8px; }
+.wchips li { display: flex; align-items: center; gap: 8px; padding: 5px 14px 5px 5px; border-radius: 99px; background: #fff; font-size: 13px; font-weight: 500; }
+.wscore { margin: 12px; border-radius: var(--r); background: var(--deep); color: #fff; }
+.wscore > .wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px clamp(32px, 6vw, 96px); align-items: center; padding-block: clamp(44px, 6vw, 88px); }
+.wbig { display: flex; align-items: baseline; gap: 12px; } .wbig b { font-size: clamp(110px, 14vw, 200px); font-weight: 600; line-height: .9; letter-spacing: -.05em; color: var(--g); font-variant-numeric: tabular-nums; } .wbig span { font-size: 20px; color: var(--sky); }
+.wtotal h2 { margin: 22px 0 8px; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.1; } .wtotal > p:last-child { color: var(--sky); overflow-wrap: anywhere; }
+.wcats { display: grid; gap: 22px; }
+.wcats > div { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; }
+.wcats dt { font-weight: 600; } .wcats small { font-weight: 400; color: var(--sky); margin-left: 6px; } .wcats dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+.wcats .wbar { grid-column: 1 / -1; background: rgba(255, 255, 255, .14); }
+.wmetrics { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.wmetrics > div { padding: 20px 22px; border-radius: 20px; background: rgba(255, 255, 255, .08); }
+.wmetrics dt { font-size: 13px; color: var(--sky); } .wmetrics dd { margin-top: 6px; font-size: clamp(22px, 2.2vw, 32px); font-weight: 600; letter-spacing: -.02em; }
+.wfix { display: grid; gap: 12px; }
+.wfix > li { display: grid; grid-template-columns: 26px 1fr auto; gap: 4px 16px; padding: 22px 24px; border-radius: 22px; background: #fff; }
+.wfix p { margin-top: 4px; color: var(--soft); font-size: 15px; overflow-wrap: anywhere; } .wfix .wdo { margin-top: 10px; color: var(--ink); }
+.wfix > li > b { color: var(--blue); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.wmore { margin-top: 16px; }
+.wnote { margin-bottom: 12px; padding: 18px 22px; border-radius: 22px; background: #e4eafd; font-size: 15px; }
+.wall { display: grid; gap: 12px; }
+.wall details { padding: 20px 24px; border-radius: 22px; background: #fff; }
+.wall summary { font-weight: 600; font-size: 18px; cursor: pointer; } .wall summary small { margin-left: 10px; font-size: 14px; font-weight: 400; color: var(--soft); }
+.wall ul { margin-top: 14px; } .wall ul:not(.wfiles) li { display: flex; gap: 14px; }
+.wall li { padding: 12px 0; border-top: 1px solid var(--line); } .wall li h3 { font-size: 15px; } .wall li p { font-size: 14px; color: var(--soft); overflow-wrap: anywhere; }
+.wfiles p { display: flex; justify-content: space-between; gap: 14px; margin-bottom: 6px; } .wfiles span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); } .wfiles b { flex: none; font-weight: 500; font-variant-numeric: tabular-nums; }
+.wfiles small { color: var(--soft); } .wfiles .is-broken { --g: #ef6a6e; } .wfiles .wbar { background: var(--bg); }
+.whelp { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(28px, 4vw, 52px); border-radius: var(--r); background: #fff; }
+.whelp h2 { font-size: clamp(28px, 3vw, 42px); } .whelp p { margin-top: 10px; color: var(--soft); }
+@media (max-width: 860px) { .wlive, .wscore > .wrap { grid-template-columns: 1fr; } .wmetrics { grid-template-columns: 1fr 1fr; } .wmetrics > div { padding: 16px 18px; } }
+@media (max-width: 560px) { .wfix > li { grid-template-columns: 26px 1fr; padding: 20px; } .wfix > li > b { grid-column: 2; } .wsteps > li { padding: 16px 18px; } }
