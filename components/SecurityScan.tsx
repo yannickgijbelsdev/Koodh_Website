@@ -18,7 +18,7 @@ const tx = {
   many: { en: "It is busy, or this website was just scanned a few times. Try again in a few minutes.", nl: "Het is druk, of deze website is net al een paar keer gescand. Probeer het over een paar minuten opnieuw." },
   cut: { en: "The scan stopped halfway. Check your connection and try again.", nl: "De scan is halverwege gestopt. Controleer je verbinding en probeer het opnieuw." },
   proof: { en: "First show that the website is yours", nl: "Toon eerst dat de website van jou is" },
-  proofP: { en: "The full scan shows where a website leaks, so nobody else should get to see it. Put this code on your website once. It keeps working in this browser.", nl: "De volledige scan toont waar een website lekt. Dat hoort niemand anders te zien. Zet deze code één keer op je website. Ze blijft werken in deze browser." },
+  proofP: { en: "The full scan shows the weak spots of a website, so nobody else should get to see it. Put this code on your website once. It keeps working in this browser.", nl: "De volledige scan toont de zwakke plekken van een website. Dat hoort niemand anders te zien. Zet deze code één keer op je website. Ze blijft werken in deze browser." },
   where: { en: "Where do you put the code?", nl: "Waar zet je de code?" },
   file: { en: "As a file", nl: "Als bestand" },
   dns: { en: "In the DNS", nl: "In de DNS" },

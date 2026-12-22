@@ -5,6 +5,7 @@ import Hosting from "@/components/Hosting";
 import Sla from "@/components/Sla";
 import PageBg from "@/components/PageBg";
 import Split from "@/components/Split";
+import Testers from "@/components/Testers";
 import { href } from "@/lib/i18n";
 import { getLang, meta, type LangProps } from "@/lib/page";
 
@@ -78,6 +79,7 @@ export default async function Datacenters({ params }: LangProps) {
         <Hosting lang={lang} />
       </section>
       <Sla lang={lang} />
+      <Testers lang={lang} />
       <section className="wrap end"><Link className="btn" href={href(lang, "/contact?topic=website")}>{tx.ask[lang]}</Link></section>
     </>
   );

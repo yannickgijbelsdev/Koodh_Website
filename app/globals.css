@@ -881,3 +881,20 @@ html { scrollbar-color: var(--ink) transparent; }
 .wlevels .l-high dd { color: #ff8f92; } .wlevels .l-medium dd { color: #f2a93b; } .wlevels .l-low dd { color: #9db4ff; }
 .wgap { margin-top: 24px; }
 @media (max-width: 560px) { .wlevels { gap: 8px; } .wlevels > div { padding: 16px 14px; } }
+
+/* The website test and security scan as cards on other pages */
+.testers { padding-bottom: var(--gap); }
+.testers ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
+.testers li { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(28px, 4vw, 48px); border-radius: var(--r); background: #fff; }
+.testers li > .ico { width: 30px; height: 30px; color: var(--blue); }
+.testers h2 { margin-top: 20px; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.1; }
+.testers p { margin: 12px 0 28px; max-width: 52ch; color: var(--soft); }
+.testers .btn { margin-top: auto; }
+.sla + .testers { padding-top: var(--gap); }
+
+/* Where the tools come from: 127.be */
+.from127-line { margin-top: 14px; font-size: 15px; font-weight: 600; color: #fff; }
+.from127 { padding: clamp(28px, 4vw, 48px); border-radius: var(--r); background: #fff; }
+.from127 img { display: block; height: 40px; width: auto; margin-bottom: 24px; }
+.from127 p { max-width: 60ch; margin-bottom: 14px; color: var(--soft); }
+.from127 .btn { margin-top: 14px; }

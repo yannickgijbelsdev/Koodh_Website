@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Dual } from "@/components/Dual";
+import From127, { From127Line } from "@/components/From127";
 import JsonLd from "@/components/JsonLd";
 import PageBg from "@/components/PageBg";
 import Split from "@/components/Split";
+import Testers from "@/components/Testers";
 import WebsiteTest from "@/components/WebsiteTest";
 import { href } from "@/lib/i18n";
 import { getLang, meta, type LangProps } from "@/lib/page";
@@ -42,11 +44,14 @@ export default async function Page({ params }: LangProps) {
       <WebsiteTest lang={lang} photo={<PageBg />}>
         <Split as="h1" now text={tx.h[lang]} />
         <p className="lead"><Dual biz={tx.leadBiz[lang]} priv={tx.lead[lang]} /></p>
+        <From127Line lang={lang} />
       </WebsiteTest>
       <section className="wrap split">
         <Split text={tx.what[lang]} />
         <dl className="points">{points.map((p) => <div key={p.title.en} data-in><dt>{p.title[lang]}</dt><dd>{p.text[lang]}</dd></div>)}</dl>
       </section>
+      <From127 lang={lang} />
+      <Testers lang={lang} only="scan" />
     </>
   );
 }
