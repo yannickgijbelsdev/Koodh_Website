@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+import { testUrl } from "./lib/websiteTest";
+
 const isDev = process.env.NODE_ENV !== "production";
 
 // Content Security Policy. Clara serves images and audio from Hetzner object storage;
@@ -11,7 +13,7 @@ const csp = [
   "img-src 'self' data: blob: https:",
   "media-src 'self' https://nbg1.your-objectstorage.com",
   "font-src 'self'",
-  "connect-src 'self'",
+  `connect-src 'self' ${new URL(testUrl).origin}`, // the website test runs on 127.be
   "frame-src https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",

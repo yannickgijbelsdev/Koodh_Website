@@ -1,3 +1,9 @@
+/**
+ * The website test runs on 127.be (repo 127_BE_KDH, backend/site_test.py), so both sites give the same score.
+ * The browser asks it directly: from inside Koodh VDC a container cannot reach the address of its own server.
+ */
+export const testUrl = process.env.NEXT_PUBLIC_SITE_TEST_URL ?? "https://127.be/api/site-test";
+
 /** What the website test sends, one JSON event per line. Written by backend/site_test.py in 127_BE_KDH. */
 export type State = "ok" | "warn" | "bad" | "info";
 export type Check = { id: string; category: string; state: State; title: string; finding: string };
