@@ -1,4 +1,4 @@
-import { noxdockPost, noxdockReady } from "@/lib/noxdock";
+import { noxdockPost, noxdockReady, pageUrl } from "@/lib/noxdock";
 
 export const runtime = "nodejs";
 
@@ -39,7 +39,7 @@ export async function POST(req: Request) {
   const payload = {
     name, email, kind, lang: b.lang === "en" ? "en" : "nl",
     phone: text(b.phone, 40), company: text(b.company, 160), message: text(b.message, 4000), combo: text(b.combo, 120),
-    once: text(b.once, 40), month: text(b.month, 40), year: text(b.year, 40), lines, page_url: text(b.page_url, 300),
+    once: text(b.once, 40), month: text(b.month, 40), year: text(b.year, 40), lines, page_url: pageUrl(b.page_url),
   };
 
   if (!noxdockReady()) return reply(503); // the form then offers a normal e-mail
